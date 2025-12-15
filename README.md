@@ -1,75 +1,102 @@
-# React + TypeScript + Vite
+# Banking Frontend Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React banking application with authentication, account management, transfers, and transaction history.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔐 User authentication (login/register)
+- 💳 Account management (create, view, delete)
+- 💸 Money transfers between accounts
+- 📊 Transaction history & tracking
+- 🎨 Beautiful UI with Tailwind CSS
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **React 19** + TypeScript
+- **Redux Toolkit** for state management
+- **React Router v7** for navigation
+- **Tailwind CSS** for styling
+- **Axios** for API calls
+- **Vite** for fast builds
 
-Note: This will impact Vite dev & build performances.
+## Quick Start
 
-## Expanding the ESLint configuration
+### Prerequisites
+- Node.js v18+
+- npm or yarn
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+```bash
+# Clone and install
+git clone <repository-url>
+cd banking-frontend
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Setup environment
+cp .env.example .env
+# Update VITE_API_URL in .env if needed
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+# App runs on http://localhost:5173
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Build
+
+```bash
+npm run build    # Production build
+npm run preview  # Preview production build
+npm run lint     # Check code quality
+```
+
+## Project Structure
+
+```
+src/
+├── api/              # API calls & endpoints
+├── components/       # React components
+├── store/            # Redux state management
+├── types/            # TypeScript types
+├── utils/            # Helper functions
+└── App.tsx           # Main app with routing
+```
+
+## Key Components
+
+- **Authentication**: Login & register pages with validation
+- **Dashboard**: Overview with account summary
+- **Account Management**: Create, view, and delete accounts
+- **Money Transfer**: Send money between accounts
+- **Transaction History**: View account transactions
+
+## API Configuration
+
+Set `VITE_API_URL` in `.env` to match your backend:
+
+```env
+VITE_API_URL=http://localhost:8080/api
+```
+
+The app automatically adds JWT tokens to all API requests.
+
+## Routes
+
+**Public:**
+- `/login` - Login page
+- `/register` - Registration page
+
+**Protected:**
+- `/dashboard` - Main dashboard
+- `/accounts` - Account management
+- `/transfer` - Money transfer
+- `/transactions/:accountId` - Transaction history
+
+## Environment Variables
+
+```env
+VITE_API_URL=http://localhost:8080/api
 ```
